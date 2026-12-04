@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">TechState University</div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#services">Services</a>
+    </nav>
+    <button id="theme-toggle" class="theme-btn">Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <h1>Smart Campus Dashboard</h1>
+    
+    <section class="dashboard-grid">
+      
+      <!-- Card 1: Campus Events -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div class="card-content">
+            <h2>Campus Events</h2>
+            <p>Annual Tech Fest starts this Friday at the main auditorium. Don't miss the coding hackathon.</p>
+            <button class="card-btn">View Schedule</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 2: Student Clubs -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div class="card-content">
+            <h2>Student Clubs</h2>
+            <p>Robotics Club and Photography Society are open for new student registrations this week.</p>
+            <button class="card-btn">Join a Club</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 3: Announcements (Contains .urgent badge to trigger :has() selector) -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div class="card-content">
+            <span class="urgent">Important Notice</span>
+            <h2>Announcements</h2>
+            <p>Mid-term exam timetables have been published on the student portal. Check your room numbers.</p>
+            <button class="card-btn">Read More</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 4: Campus Services -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div class="card-content">
+            <h2>Campus Services</h2>
+            <p>Central Library hours are extended until midnight during exam preparation weeks.</p>
+            <button class="card-btn">Book Study Room</button>
+          </div>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    toggleBtn.addEventListener('click', () => {
+      if (htmlElement.getAttribute('data-theme') === 'dark') {
+        htmlElement.removeAttribute('data-theme');
+        toggleBtn.textContent = 'Dark Mode';
+      } else {
+        htmlElement.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = 'Light Mode';
+      }
+    });
+  </script>
+
+</body>
+</html>
